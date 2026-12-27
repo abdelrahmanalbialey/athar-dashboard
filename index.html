@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>أكاديمية أثر القرآنية | نظام الإدارة الاحترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --gold-dark:#a67c1d;--gold-light:#f5d882;--gold-main:#d4af37;
+ --ivory-bg:#f8f4e8;--ivory-border:#dfcf9f;--ivory-card:#fffdf7;
+ --navy-card:#0e2850;--navy-deep:#06142b;--navy-mid:#0c2142;
+ --green:#10b981;--blue:#3b82f6;--purple:#8b5cf6;--orange:#f59e0b;--red:#e11d48;--teal:#14b8a6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ivory-bg);font-family:Cairo,system-ui,sans-serif;color:#0b1a30}
+.wrap{display:grid;grid-template-columns:246px 1fr;min-height:100vh;max-width:1560px;margin:0 auto;border-inline:2px solid var(--gold-main)}
+/* sidebar */
+.side{background:linear-gradient(180deg,#06142b,#0c2142 45%,#0e2850);color:#e8eef8;padding:18px 12px;display:flex;flex-direction:column;gap:6px;border-inline-start:1px solid var(--gold-dark)}
+.brand{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(212,175,55,.35);margin-bottom:10px}
+.crest{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;border:2px solid var(--gold-main);display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#123055,#06142b);box-shadow:0 0 0 4px rgba(212,175,55,.12)}
+.crest svg{width:44px;height:44px}
+.brand b{display:block;color:var(--gold-light);font-size:16px;font-weight:900}
+.brand span{display:block;color:#9fb2cc;font-size:9.5px;letter-spacing:2px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.nav .grp{color:var(--gold-main);font-size:10.5px;font-weight:700;margin:10px 8px 4px;display:flex;align-items:center;gap:8px}
+.nav .grp:after{content:"";flex:1;height:1px;background:rgba(212,175,55,.25)}
+.nav a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;color:#cfdaea;text-decoration:none;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav a.on{background:linear-gradient(90deg,var(--gold-light),var(--gold-main));color:#2a1e00;box-shadow:0 6px 18px -8px rgba(212,175,55,.9)}
+.nav a svg{width:15px;height:15px;flex:0 0 15px;opacity:.9}
+.side .foot{margin-top:auto;text-align:center;color:var(--gold-light);font-size:12px;font-weight:700;padding:14px 6px 4px;border-top:1px solid rgba(212,175,55,.3)}
+/* main */
+.main{background:var(--ivory-bg);display:flex;flex-direction:column}
+.top{background:linear-gradient(90deg,#06142b,#0e2850 50%,#06142b);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--gold-main)}
+.top .chip{display:flex;align-items:center;gap:8px;border:1px solid rgba(212,175,55,.55);border-radius:10px;padding:6px 10px;font-size:11px;color:#e9eef7;background:rgba(255,255,255,.04)}
+.top .chip svg{width:14px;height:14px;color:var(--gold-light)}
+.btn{background:linear-gradient(180deg,var(--gold-light),var(--gold-main));color:#2a1e00;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--gold-light);border:1px solid rgba(212,175,55,.6)}
+.center{text-align:center;flex:1}
+.center h1{margin:0;font-size:20px;font-weight:900;color:var(--gold-light);letter-spacing:.5px}
+.center .en{font-size:9.5px;letter-spacing:3px;color:#9fb2cc;margin-top:1px}
+.center .tag{display:inline-block;margin-top:6px;background:linear-gradient(90deg,var(--gold-light),var(--gold-main));color:#2a1e00;font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 12px}
+.user{display:flex;align-items:center;gap:8px;font-size:11px}
+.user .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));color:#2a1e00;display:grid;place-items:center;font-weight:900}
+.user b{display:block;font-size:11.5px}.user span{color:#9fb2cc;font-size:9.5px}
+.content{padding:14px;display:flex;flex-direction:column;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpi{border-radius:13px;padding:12px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 22px -16px rgba(6,20,43,.9)}
+.kpi .n{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.kpi .l{font-size:10.5px;opacity:.95;font-weight:700}
+.kpi .s{font-size:9.5px;opacity:.85;margin-top:3px}
+.kpi .i{position:absolute;top:10px;inset-inline-start:10px;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.k1{background:linear-gradient(135deg,#b3122f,#e11d48)}
+.k2{background:linear-gradient(135deg,#c2410c,#f59e0b)}
+.k3{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.k4{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.k5{background:linear-gradient(135deg,#047857,#10b981)}
+.k6{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+.card{background:var(--ivory-card);border:1.5px solid var(--ivory-border);border-radius:13px;padding:12px;box-shadow:0 8px 20px -18px rgba(6,20,43,.7)}
+.card.navy{background:linear-gradient(160deg,#0c2142,#06142b);border-color:rgba(212,175,55,.55);color:#e8eef8}
+.chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.chd b{font-size:13px;font-weight:800}
+.card.navy .chd b{color:var(--gold-light)}
+.mini{font-size:10px;font-weight:800;border:1px solid var(--gold-main);color:var(--gold-dark);border-radius:7px;padding:2px 8px;background:#fffdf7}
+.card.navy .mini{color:var(--gold-light);background:rgba(212,175,55,.12)}
+.row3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+.row3b{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:11px}
+.legend div{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--ivory-border);border-radius:8px;padding:4px 8px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+.tabs{display:flex;gap:4px}
+.tab{font-size:10px;font-weight:800;border:1px solid var(--ivory-border);border-radius:7px;padding:3px 9px;color:var(--gold-dark);background:#fff}
+.tab.on{background:linear-gradient(90deg,var(--gold-light),var(--gold-main));color:#2a1e00;border-color:var(--gold-main)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:#f3ecd8;color:var(--gold-dark);font-size:10px;padding:6px;text-align:start;border-bottom:1px solid var(--ivory-border)}
+td{padding:6px;border-bottom:1px solid #f0e7cf}
+tr:last-child td{border-bottom:0}
+.feed{display:flex;flex-direction:column;gap:7px;font-size:10.5px}
+.feed .it{display:flex;gap:7px;align-items:flex-start;background:#fff;border:1px solid #f0e7cf;border-radius:9px;padding:6px 8px}
+.feed .ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:0 0 20px;color:#fff;font-size:10px}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.gauges .g{font-size:9.5px;color:#cfdaea}
+.gv{font-size:12px;font-weight:900;color:#fff;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.tile{background:var(--ivory-card);border:1.5px solid var(--ivory-border);border-radius:11px;padding:10px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--navy-card)}
+.tile svg{width:17px;height:17px;color:var(--gold-dark);display:block;margin:0 auto 5px}
+.map{background:linear-gradient(160deg,#0c2142,#06142b);border-radius:11px;padding:10px;position:relative;min-height:190px;display:grid;place-items:center}
+.map svg{width:100%;height:150px;opacity:.9}
+.map .pins{position:absolute;inset:0}
+.pin{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold-main);box-shadow:0 0 0 4px rgba(212,175,55,.25)}
+.cnt{display:flex;flex-direction:column;gap:5px;position:absolute;top:10px;inset-inline-start:10px}
+.cnt span{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.4);border-radius:7px;padding:3px 8px;font-size:10px;color:#fff}
+.mapfoot{position:absolute;bottom:8px;left:0;right:0;text-align:center}
+.mapfoot span{background:linear-gradient(90deg,var(--gold-light),var(--gold-main));color:#2a1e00;font-size:10px;font-weight:800;border-radius:8px;padding:4px 12px}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.row3,.row3b{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){
+ .wrap{grid-template-columns:1fr}
+ .side{order:2;border-inline-start:0}
+ .top{flex-wrap:wrap;justify-content:center}
+ .center{order:-1;flex:1 1 100%}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .gauges{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div class="brand">
+    <div class="crest"><svg viewBox="0 0 48 48" fill="none" stroke="#d4af37" stroke-width="2"><path d="M24 6l14 5v12c0 9-6 15-14 19-8-4-14-10-14-19V11z"/><path d="M17 24l5 5 9-10"/></svg></div>
+    <b>أكاديمية أثر القرآنية</b><span>ATHAR ACADEMY</span>
+  </div>
+  <nav class="nav">
+    <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>الرئيسية</a>
+    <div class="grp">الإدارات والقطاعات</div>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>إدارة الطلاب</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4z"/><path d="M6 10v6c0 2 3 3 6 3s6-1 6-3v-6"/></svg>إدارة المعلمين</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>الحلقات والجداول</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>القرآن والحفظ</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg>المناهج والاختبارات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>الإشراف والمتابعة</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3 3-5 7-5"/><path d="M17 9v6M20 12h-6"/></svg>التسجيل والمبيعات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>الاشتراكات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>المالية والحسابات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>الرواتب والعمولات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l16-7v16L3 13z"/></svg>التسويق والإعلانات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>الجودة والاعتماد</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3 3-5 7-5s7 2 7 5"/></svg>الموارد البشرية</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>الدعم والشكاوى</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 12l2 2 4-4"/></svg>الحضور والحصص (29)</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>الفواتير والتحصيل</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>سجل الوصلات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4"/></svg>الحجوزات التجريبية</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-2 13H6z"/><path d="M9 7V4h6v3"/></svg>أرشيف المنسحبين</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4a2 2 0 010 4H9"/></svg>المستثمرون والأرباح</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V6M10 20V10M16 20v-7M22 20V4"/></svg>التقارير والتحليلات</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-4l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L6 10.5a7 7 0 000 3L4 15l2 3.4 2.3-1a7 7 0 001.7 1L10.5 21h4l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg>إعدادات النظام</a>
+  </nav>
+  <div class="foot">معاً .. نصنع الفرق</div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg><span>الأحد، ٢٧ ديسمبر ٢٠٢٦</span></div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>الساعة : ٠٦:٣٨ م</span></div>
+    <button class="btn">تصدير صور</button>
+    <button class="btn ghost">جوجل سايت</button>
+    <div class="center">
+      <h1>أكاديمية أثر القرآنية</h1>
+      <div class="en">ATHAR QURAN ACADEMY</div>
+      <div class="tag">بالعلم .. بالقرآن .. بالقيم</div>
+    </div>
+    <div class="user"><div class="av">ع</div><div><b>عبد الرحمن عادل البيلي</b><span>مدير عام الأكاديمية</span></div></div>
+  </div>
+  <div class="content">
+    <div class="kpis" id="kpis"></div>
+    <div class="row3">
+      <section class="card"><div class="chd"><b>أداء الأكاديمية خلال الفترة</b><span class="mini">تعديل</span></div>
+        <div class="tabs" style="justify-content:center;margin-bottom:8px"><span class="tab on">شهري</span><span class="tab">أسبوعي</span><span class="tab">سنوي</span></div>
+        <div id="perf"></div>
+        <div class="legend" style="flex-direction:row;gap:10px;margin-top:6px;font-size:10px"><span><i style="background:#3b82f6"></i>الإيرادات</span><span><i style="background:#f59e0b"></i>المصروفات</span></div>
+      </section>
+      <section class="card"><div class="chd"><b>توزيع الطلاب حسب البرامج</b><span class="mini">تعديل</span></div>
+        <div id="donut" style="display:grid;place-items:center;padding:4px 0 8px"></div>
+        <div class="legend" id="progs"></div>
+      </section>
+      <section class="card navy"><div class="chd"><b>خريطة الحلقات في العالم</b><span class="mini">تعديل</span></div>
+        <div class="map" id="map"></div>
+      </section>
+    </div>
+    <div class="row3b">
+      <section class="card"><div class="chd"><b>الحلقات اليوم</b><span class="mini">+ حلقة</span></div><div id="today"></div></section>
+      <section class="card"><div class="chd"><b>أحدث الأنشطة</b><span class="mini">+ إضافة</span></div><div class="feed" id="feed"></div></section>
+      <section class="card navy"><div class="chd"><b>مؤشرات الأداء الرئيسية</b><span class="mini">تعديل</span></div>
+        <div class="gauges" id="gauges" style="margin-top:14px"></div>
+      </section>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</main>
+</div>
+<script>
+const K=[
+ {n:'18',l:'اشتراكات مدفوعة',s:'↑ 78% تحصيل',c:'k1',i:'M6 3h12v18l-6-4-6 4z'},
+ {n:'6,200',l:'المحصّل الفعلي',s:'↑ 5,900 ديسمبر',c:'k2',i:'M12 3v18M8 7h8M8 17h8'},
+ {n:'12',l:'حلقات نشطة',s:'↑ 4 اليوم',c:'k3',i:'M4 6h16v12H4z'},
+ {n:'15',l:'المعلمون النشطون',s:'↑ من 16',c:'k4',i:'M12 3l9 5-9 5-9-5z'},
+ {n:'24',l:'إجمالي الطلاب',s:'↑ 17 فعّال',c:'k5',i:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6'},
+ {n:'100%',l:'نسبة الحضور',s:'↑ 29 حصة',c:'k6',i:'M4 12l5 5L20 6'}
+];
+document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi ${k.c}"><div class="i"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="${k.i}"/></svg></div><div class="n">${k.n}</div><div class="l">${k.l}</div><div class="s">${k.s}</div></div>`).join('');
+
+// performance chart: bars + line
+(function(){
+ const vals=[0,0,0,0,6200,1400,320], exp=[0,0,0,0,0,980,210], labels=['أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر','27 ديسمبر','يناير'];
+ const W=340,H=170,pad=28,max=6400;
+ const bw=(W-pad-10)/vals.length*0.42;
+ const bars=vals.map((v,i)=>{const x=pad+i*((W-pad-10)/vals.length),h=(v/max)*(H-40);
+  return `<rect x="${x}" y="${H-20-h}" width="${bw}" height="${h}" rx="3" fill="#3b82f6"/><rect x="${x+bw+3}" y="${H-20-(exp[i]/max)*(H-40)}" width="${bw*0.8}" height="${(exp[i]/max)*(H-40)}" rx="3" fill="#f59e0b"/><text x="${x+bw/2}" y="${H-6}" font-size="7" fill="#8a7b52" text-anchor="middle">${labels[i]}</text>`;}).join('');
+ const pts=vals.map((v,i)=>{const x=pad+i*((W-pad-10)/vals.length)+bw/2,y=H-20-(v/max)*(H-40);return [x,y];});
+ const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const dots=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#0e2850" stroke="#d4af37" stroke-width="1.4"/>`).join('');
+ const grid=[0,1600,3200,4800,6400].map(v=>`<text x="2" y="${H-20-(v/max)*(H-40)+3}" font-size="7" fill="#8a7b52">${v.toLocaleString('en-US')}</text>`).join('');
+ document.getElementById('perf').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="170">${grid}${bars}<path d="${line}" fill="none" stroke="#0e2850" stroke-width="1.6"/>${dots}</svg>`;
+})();
+
+// donut
+(function(){
+ const total=24,r=46,c=2*Math.PI*r,pct=94;
+ document.getElementById('donut').innerHTML=`<svg viewBox="0 0 120 120" width="140" height="140"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#efe7d2" stroke-width="15"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#10b981" stroke-width="15" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0b1a30">${total}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="#8a7b52">طالب</text></svg>`;
+ const progs=[['القرآن الكريم','94%','#10b981'],['اللغة العربية','6%','#3b82f6'],['التجويد','0%','#8b5cf6'],['العلوم الشرعية','0%','#f59e0b']];
+ document.getElementById('progs').innerHTML=progs.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+})();
+
+// map
+(function(){
+ document.getElementById('map').innerHTML=`
+ <div class="cnt"><span>🇪🇬 مصر 22</span><span>🇸🇦 السعودية 0</span><span>🇦🇪 الإمارات 0</span><span>🌍 دول أخرى 1</span></div>
+ <svg viewBox="0 0 300 150"><g fill="#16406f" opacity=".9">
+  <path d="M20 40c18-12 40-10 55-2 10 6 6 18-6 22-16 6-34 2-44-6-6-5-9-10-5-14z"/>
+  <path d="M78 82c14-4 24 4 26 16 2 14-4 30-12 34-9 5-16-6-16-20 0-12 0-26 2-30z"/>
+  <path d="M120 34c22-8 46-6 62 2 8 4 6 14-6 18-22 8-46 4-58-4-6-4-4-13 2-16z"/>
+  <path d="M150 66c16-4 30 4 32 16 2 12-6 22-16 20-12-2-20-14-18-24 0-5 1-10 2-12z"/>
+  <path d="M210 40c26-6 52 2 66 14 6 5 4 12-6 14-26 6-52 0-64-10-4-4-2-14 4-18z"/>
+  <path d="M232 92c12-2 22 4 22 12s-8 14-16 12-12-10-10-16c1-4 2-7 4-8z"/>
+ </g></svg>
+ <div class="pins"><div class="pin" style="top:62%;left:44%"></div><div class="pin" style="top:56%;left:52%"></div><div class="pin" style="top:64%;left:47%"></div></div>
+ <div class="mapfoot"><span>انتشار عالمي .. لأثر أكبر</span></div>`;
+})();
+
+// today sessions
+(function(){
+ const rows=[['1','حلقة مهاب','عبد الرحمن عادل البيلي','20:00','نشطة'],['2','حلقة مصطفى','إسلام زايد الليثي','05:30','نشطة'],['3','حلقة مصطفى ع.','إسلام زايد الليثي','20:00','نشطة'],['4','حلقة ريم','منى تعيلب محمد','10:00','نشطة'],['5','حلقة هنا','ياسمين سمير علي','غير محدد','نشطة'],['6','حلقة خلود','دعاء شعبان الخولي','21:00','نشطة']];
+ document.getElementById('today').innerHTML=`<table><thead><tr><th>#</th><th>الحلقة</th><th>المعلم</th><th>الموعد</th><th>الحالة</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span style="background:#dcfce7;color:#047857;border-radius:6px;padding:1px 6px;font-size:9px;font-weight:800">${r[4]}</span></td></tr>`).join('')}</tbody></table>`;
+})();
+
+// feed
+(function(){
+ const items=[['إصدار وصل سداد (٣٠٠ ج.م - انستاباي)','27/12 08:08 م','#10b981'],['تسجيل حضور أحمد مع أ. إسلام زايد','27/12','#3b82f6'],['تسجيل حضور هدى مع أ. هند محمود','26/12','#3b82f6'],['تحديث نسب المستثمرين (أحمد 10% · حليمة 10% · خديجة 5%)','26/12','#f59e0b'],['حلقات الاثنين 28/12: إسلام زايد · منى تعيلب · دعاء شعبان','اليوم','#8b5cf6']];
+ document.getElementById('feed').innerHTML=items.map(i=>`<div class="it"><div class="ic" style="background:${i[2]}">✓</div><div><div>${i[0]}</div><div style="color:#8a7b52;font-size:9px">${i[1]}</div></div></div>`).join('');
+})();
+
+// gauges
+(function(){
+ const g=[['98%','الحضور','#10b981'],['78%','التحصيل','#3b82f6'],['71%','الفعّالون','#f59e0b'],['17%','تقدم الباقة','#14b8a6']];
+ document.getElementById('gauges').innerHTML=g.map(x=>{const r=26,c=2*Math.PI*r,v=parseInt(x[0]);
+  return `<div class="g"><svg viewBox="0 0 70 70" width="70" height="70"><circle cx="35" cy="35" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="${x[2]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c}" transform="rotate(-90 35 35)"/><text x="35" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${x[0]}</text></svg><div class="gv">${x[1]}</div></div>`;}).join('');
+})();
+
+// tiles
+(function(){
+ const t=[['الحلقات','M4 6h16v12H4z'],['المعلمون','M12 3l9 5-9 5-9-5z'],['الطلاب','M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6'],['المناهج','M4 6h16v12H4zM8 10h8'],['الامتحانات','M6 3h12v18H6zM9 8h6'],['الشهادات','M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z'],['المكتبة','M4 5h7v14H4zM13 5h7v14h-7z'],['التقارير','M4 20V6M10 20V10M16 20v-7M22 20V4']];
+ document.getElementById('tiles').innerHTML=t.map(x=>`<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="${x[1]}"/></svg>${x[0]}</div>`).join('');
+})();
+</script>
+</body>
+</html>
