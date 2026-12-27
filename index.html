@@ -86,8 +86,8 @@ tr:last-child td{border-bottom:0}
 .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .tile{background:var(--ivory-card);border:1.5px solid var(--ivory-border);border-radius:11px;padding:10px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--navy-card)}
 .tile svg{width:17px;height:17px;color:var(--gold-dark);display:block;margin:0 auto 5px}
-.map{background:linear-gradient(160deg,#0c2142,#06142b);border-radius:11px;padding:10px;position:relative;min-height:190px;display:grid;place-items:center}
-.map svg{width:100%;height:150px;opacity:.9}
+.map{background:linear-gradient(160deg,#0c2142,#06142b);border-radius:11px;padding:0;overflow:hidden;position:relative;min-height:190px}
+.map img{width:100%;height:190px;object-fit:cover;display:block}
 .map .pins{position:absolute;inset:0}
 .pin{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold-main);box-shadow:0 0 0 4px rgba(212,175,55,.25)}
 .cnt{display:flex;flex-direction:column;gap:5px;position:absolute;top:10px;inset-inline-start:10px}
@@ -167,7 +167,7 @@ tr:last-child td{border-bottom:0}
         <div class="legend" id="progs"></div>
       </section>
       <section class="card navy"><div class="chd"><b>خريطة الحلقات في العالم</b><span class="mini">تعديل</span></div>
-        <div class="map" id="map"></div>
+               <div class="map" id="map"></div>
       </section>
     </div>
     <div class="row3b">
@@ -217,16 +217,9 @@ document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi ${k.c}"><div
 // map
 (function(){
  document.getElementById('map').innerHTML=`
+ <img src="world.svg" alt="خريطة العالم" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.95"/>
  <div class="cnt"><span>🇪🇬 مصر 22</span><span>🇸🇦 السعودية 0</span><span>🇦🇪 الإمارات 0</span><span>🌍 دول أخرى 1</span></div>
- <svg viewBox="0 0 300 150"><g fill="#16406f" opacity=".9">
-  <path d="M20 40c18-12 40-10 55-2 10 6 6 18-6 22-16 6-34 2-44-6-6-5-9-10-5-14z"/>
-  <path d="M78 82c14-4 24 4 26 16 2 14-4 30-12 34-9 5-16-6-16-20 0-12 0-26 2-30z"/>
-  <path d="M120 34c22-8 46-6 62 2 8 4 6 14-6 18-22 8-46 4-58-4-6-4-4-13 2-16z"/>
-  <path d="M150 66c16-4 30 4 32 16 2 12-6 22-16 20-12-2-20-14-18-24 0-5 1-10 2-12z"/>
-  <path d="M210 40c26-6 52 2 66 14 6 5 4 12-6 14-26 6-52 0-64-10-4-4-2-14 4-18z"/>
-  <path d="M232 92c12-2 22 4 22 12s-8 14-16 12-12-10-10-16c1-4 2-7 4-8z"/>
- </g></svg>
- <div class="pins"><div class="pin" style="top:62%;left:44%"></div><div class="pin" style="top:56%;left:52%"></div><div class="pin" style="top:64%;left:47%"></div></div>
+ <div class="pins"><div class="pin" style="top:47%;left:57%"></div><div class="pin" style="top:45%;left:60%"></div><div class="pin" style="top:49%;left:59%"></div></div>
  <div class="mapfoot"><span>انتشار عالمي .. لأثر أكبر</span></div>`;
 })();
 
